@@ -51,7 +51,13 @@ public abstract class Pokemons implements Serializable {
     }
 
     public void iestatitDziviba(int dziviba) {
-    	 //Es vēl neko neesmu izdomājis
+    	if (dziviba < 0) {
+            this.dziviba = 0;
+        } else if (dziviba > this.maxDziviba) {
+            this.dziviba = this.maxDziviba;
+        } else {
+            this.dziviba = dziviba;
+        }
     }
 
     public int dabutMaxDziviba() {
@@ -59,7 +65,10 @@ public abstract class Pokemons implements Serializable {
     }
 
     public void iestatitMaxDziviba(int maxDziviba) {
-        //Es vēl neko neesmu izdomājis
+    	this.maxDziviba = Math.max(10, maxDziviba);
+        if (this.dziviba > this.maxDziviba) {
+            this.dziviba = this.maxDziviba;
+        }
     }
 
     // Abstrakta metode — katrs Pokemona tips uzbrūk pa savam
@@ -67,17 +76,34 @@ public abstract class Pokemons implements Serializable {
 
     // Saņem bojājumus
     public String sanemtBojajumus(int bojajumi) {
-    	 //Es vēl neko neesmu izdomājis
+    	if (dziviba <= 0) {
+            return nosaukums + " jau ir bezsamaņā.";
+        }
+        if (bojajumi <= 0) {
+            return nosaukums + " nesaņēma bojājumus.";
+        }
+        if (Math.random() < 0.20) {
+            return nosaukums + " izvairījās no uzbrukuma!";
+        }
+        iestatitDziviba(dziviba - bojajumi);
+        return nosaukums + " saņēma " + bojajumi + " bojājumus (HP: " + dziviba + "/" + maxDziviba + ").";
     }
 
     // Ārstē Pokemonu
     public String dziedet() {
-    	 //Es vēl neko neesmu izdomājis
+    	if (dziviba <= 0) {
+            return nosaukums + " ir bezsamaņā un nevar izārstēties.";
+        }
+        iestatitDziviba(dziviba + 15);
+        return nosaukums + " izārstējās (HP: " + dziviba + "/" + maxDziviba + ").";
     }
 
     // Paaugstina līmeni un atjauno pilnu dzīvību
     public String attistit() {
-    	 //Es vēl neko neesmu izdomājis
+    	limenis++;
+        maxDziviba += 15;
+        dziviba = maxDziviba;
+        return nosaukums + " attīstījās līdz " + limenis + ". līmenim (HP: " + dziviba + "/" + maxDziviba + ").";
     }
 
     public String info() {
