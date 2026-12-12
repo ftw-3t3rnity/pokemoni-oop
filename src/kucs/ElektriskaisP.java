@@ -1,10 +1,43 @@
 package kucs;
 
-public class ElektriskaisP {
+public class ElektriskaisP extends Pokemons {
+    private static final long serialVersionUID = 1L;
 
-	public static void main(String[] args) {
-		// TODO Auto-generated method stub
+    // Papildu privāts atribūts apakšklasei
+    private int spriegums;
 
-	}
+    // Konstruktors
+    public ElektriskaisP(String nosaukums, String treneris, int limenis, int maxDziviba, int spriegums) {
+        super(nosaukums, treneris, limenis, maxDziviba);
+        this.spriegums = Math.max(5, spriegums);
+    }
 
+    // Metodes spriegumam
+    public int dabutSpriegums() {
+        return spriegums;
+    }
+
+    public void iestatitSpriegums(int spriegums) {
+        this.spriegums = Math.max(5, spriegums);
+    }
+
+    // Paaugstina spriegumu nākamajam uzbrukumam
+    public String parladet() {
+        spriegums += 10;
+        return dabutNosaukums() + " pārlādējās! Jaunais spriegums: " + spriegums + ".";
+    }
+
+    // Realizē abstrakto uzbrukuma metodi no Pokemons
+    @Override
+    public String uzbrukt(Pokemons pretinieks) {
+        // Es vēl neko neesmu izdomājis
+        return "";
+    }
+    
+    @Override
+    public String info() {
+        return super.info()
+                + "\nTips: Elektriskais"
+                + "\nSpriegums: " + spriegums;
+    }
 }
