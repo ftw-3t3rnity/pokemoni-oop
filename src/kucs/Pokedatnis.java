@@ -101,15 +101,31 @@ public class Pokedatnis {
 				break;
 
 			case 1:
-				
+				if (pokIndekss == 0) {
+					JOptionPane.showMessageDialog(null, "Vispirms izveido Pokemonu!",
+							"Brīdinājums", JOptionPane.WARNING_MESSAGE);
+				} else {
+					String saraksts = "";
+					for (int i = 0; i < pokIndekss; i++) {
+						saraksts += (i + 1) + ".\n" + pokemoni[i].info() + "\n\n";
+					}
+					JOptionPane.showMessageDialog(null, saraksts,
+							"Pokemonu saraksts", JOptionPane.INFORMATION_MESSAGE);
+				}
 				break;
 
 			case 2:
-				
+				if (pokIndekss == 0) {
+					JOptionPane.showMessageDialog(null, "Vispirms izveido Pokemonu!",
+							"Brīdinājums", JOptionPane.WARNING_MESSAGE);
+				}
 				break;
 
 			case 3:
-				
+				if (pokIndekss == 0) {
+					JOptionPane.showMessageDialog(null, "Vispirms izveido Pokemonu!",
+							"Brīdinājums", JOptionPane.WARNING_MESSAGE);
+				}
 				break;
 
 			}
