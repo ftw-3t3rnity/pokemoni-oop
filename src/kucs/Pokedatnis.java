@@ -118,9 +118,40 @@ public class Pokedatnis {
 				if (pokIndekss == 0) {
 					JOptionPane.showMessageDialog(null, "Vispirms izveido Pokemonu!",
 							"Brīdinājums", JOptionPane.WARNING_MESSAGE);
+				} else {
+					String[] pokSaraksts = new String[pokIndekss];
+					for (int i = 0; i < pokIndekss; i++) {
+						pokSaraksts[i] = (i + 1) + ". " + pokemoni[i].dabutNosaukums()
+								+ " (" + pokemoni[i].dabutTreneris() + ")";
+					}
+
+					String izvPokStr = (String) JOptionPane.showInputDialog(null,
+							"Izvēlies Pokemonu", "Darbības ar Pokemonu",
+							JOptionPane.QUESTION_MESSAGE, null, pokSaraksts, pokSaraksts[0]);
+					if (izvPokStr == null) break;
+
+					int izvPok = Arrays.asList(pokSaraksts).indexOf(izvPokStr);
+
+					String[] pokDarbibas = {"Ārstēt", "Attīstīt", "Informācija"};
+					String pokDarb = (String) JOptionPane.showInputDialog(null,
+							"Izvēlies darbību ar " + pokemoni[izvPok].dabutNosaukums(),
+							"Darbība", JOptionPane.QUESTION_MESSAGE,
+							null, pokDarbibas, pokDarbibas[0]);
+					if (pokDarb == null) break;
+
+					if (pokDarb.equals("Ārstēt")) {
+						JOptionPane.showMessageDialog(null, pokemoni[izvPok].dziedet(),
+								"Rezultāts", JOptionPane.INFORMATION_MESSAGE);
+					} else if (pokDarb.equals("Attīstīt")) {
+						JOptionPane.showMessageDialog(null, pokemoni[izvPok].attistit(),
+								"Rezultāts", JOptionPane.INFORMATION_MESSAGE);
+					} else if (pokDarb.equals("Informācija")) {
+						JOptionPane.showMessageDialog(null, pokemoni[izvPok].info(),
+								"Pokemona informācija", JOptionPane.INFORMATION_MESSAGE);
+					}
 				}
 				break;
-
+				
 			case 3:
 				if (pokIndekss == 0) {
 					JOptionPane.showMessageDialog(null, "Vispirms izveido Pokemonu!",
