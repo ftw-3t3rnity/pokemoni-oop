@@ -1,0 +1,29 @@
+[33mcommit 85d807ac6e92683563018bc0127d1ed4326bb184[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: ftw-3t3rnity <kucmaran21@gmail.com>
+Date:   Sat Dec 12 15:53:41 2026 +0200
+
+    Izveidotas apakšklases UdensP, UgunsP un ZalesP ar saviem atribūtiem, metodēm un info; vēl jāpabeidz uzbrukt loģika
+
+[33mcommit d492f3f368a8dd8d893a6ace26ecc9d01ffd1a2e[m
+Author: ftw-3t3rnity <kucmaran21@gmail.com>
+Date:   Sat Dec 12 15:14:10 2026 +0200
+
+    Izveidota apakšklase ElektriskaisP ar sprieguma atribūtu, konstruktoru, metodes, pārlādēšanas un info metodi; vēl jāpabeidz uzbrukt loģika
+
+[33mcommit 3e7b99c79c79e2eabcacbfe47038b5b3581c37a2[m
+Author: ftw-3t3rnity <kucmaran21@gmail.com>
+Date:   Sat Dec 12 14:44:26 2026 +0200
+
+    Pabeigta metožu loģika klasē Pokemons (iestatīt dzīvību, bojājumu saņemšana, dziedēšana un attīstīšana)
+
+[33mcommit 68d717e738ea3799314a918df28d4ccfb51962b9[m
+Author: ftw-3t3rnity <kucmaran21@gmail.com>
+Date:   Tue Dec 8 21:14:27 2026 +0200
+
+    Papildināta klase Pokemons ar atribūtiem, konstruktoru, dabūt/iestatīt metodēm un metožu sagatavēm, tālāk jāpabeidz metožu loģika
+
+[33mcommit 611c81b99fdf197ccc2f99e959792cfec342f46b[m
+Author: ftw-3t3rnity <kucmaran21@gmail.com>
+Date:   Tue Dec 8 19:52:45 2026 +0200
+
+    Sākts darbs: izveidotas klases Pokemons, ElektriskaisP, UdensP, UgunsP, ZalesP un Pokedatnis

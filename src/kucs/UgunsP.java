@@ -22,7 +22,7 @@ public class UgunsP extends Pokemons {
     }
 
     // Paaugstina temperatūru nākamajam uzbrukumam
-    public String uzkarsēt() {
+    public String uzkarset() {
         temperatura += 10;
         return dabutNosaukums() + " sakarsa! Jaunā temperatūra: " + temperatura + ".";
     }
