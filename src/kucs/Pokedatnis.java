@@ -10,7 +10,7 @@ public class Pokedatnis {
 		String izvelne;
 		int izvelesIndekss;
 		String[] darbibas = {"Izveidot Pokemonu","Pokemonu saraksts","Darbības ar Pokemonu",
-				"Cīņa","Iziet"};
+				"Cīņa","Turnirs","Iziet"};
 		
 		String[] veidi = {"Elektriskais","Ūdens","Uguns","Zāles"};
 
@@ -153,6 +153,76 @@ public class Pokedatnis {
 				break;
 				
 			case 3:
+				if (pokIndekss < 2) {
+					JOptionPane.showMessageDialog(null, "Cīņai ir nepieciešami vismaz 2 Pokemoni!",
+							"Brīdinājums", JOptionPane.WARNING_MESSAGE);
+				} else {
+					String[] pokSaraksts = new String[pokIndekss];
+					for (int i = 0; i < pokIndekss; i++) {
+						pokSaraksts[i] = (i + 1) + ". " + pokemoni[i].dabutNosaukums()
+								+ " (HP: " + pokemoni[i].dabutDziviba() + "/" + pokemoni[i].dabutMaxDziviba() + ")";
+					}
+
+					String p1Str = (String) JOptionPane.showInputDialog(null,
+							"Izvēlies 1. Pokemonu", "Cīņa", JOptionPane.QUESTION_MESSAGE,
+							null, pokSaraksts, pokSaraksts[0]);
+					if (p1Str == null) break;
+					int izv1 = Arrays.asList(pokSaraksts).indexOf(p1Str);
+
+					String p2Str = (String) JOptionPane.showInputDialog(null,
+							"Izvēlies 2. Pokemonu", "Cīņa", JOptionPane.QUESTION_MESSAGE,
+							null, pokSaraksts, pokSaraksts[0]);
+					if (p2Str == null) break;
+					int izv2 = Arrays.asList(pokSaraksts).indexOf(p2Str);
+
+					if (izv1 == izv2) {
+						JOptionPane.showMessageDialog(null, "Pokemons nevar cīnīties pats ar sevi!",
+								"Brīdinājums", JOptionPane.WARNING_MESSAGE);
+						break;
+					}
+
+					Pokemons p1 = pokemoni[izv1];
+					Pokemons p2 = pokemoni[izv2];
+
+					if (p1.dabutDziviba() <= 0 || p2.dabutDziviba() <= 0) {
+						JOptionPane.showMessageDialog(null, "Kāds no Pokemoniem ir bezsamaņā! Vispirms izārstē to.",
+								"Brīdinājums", JOptionPane.WARNING_MESSAGE);
+						break;
+					}
+
+					int raunds = 1;
+					while (p1.dabutDziviba() > 0 && p2.dabutDziviba() > 0) {
+						int turpinat = JOptionPane.showConfirmDialog(null,
+								"Raunds " + raunds + "\n"
+										+ p1.dabutNosaukums() + ": " + p1.dabutDziviba() + "/" + p1.dabutMaxDziviba() + " HP\n"
+										+ p2.dabutNosaukums() + ": " + p2.dabutDziviba() + "/" + p2.dabutMaxDziviba() + " HP\n\n"
+										+ "Uzbrukt?",
+								"Cīņa", JOptionPane.YES_NO_OPTION);
+
+						if (turpinat != JOptionPane.YES_OPTION) break;
+
+						String logs = "Raunds " + raunds + ":\n" + p1.uzbrukt(p2);
+
+						if (p2.dabutDziviba() > 0) {
+							logs += "\n" + p2.uzbrukt(p1);
+						}
+
+						JOptionPane.showMessageDialog(null, logs,
+								"Raunda rezultāts", JOptionPane.INFORMATION_MESSAGE);
+						raunds++;
+					}
+
+					if (p1.dabutDziviba() <= 0) {
+						JOptionPane.showMessageDialog(null, "Uzvarētājs: " + p2.dabutNosaukums() + "!",
+								"Cīņa beigusies", JOptionPane.INFORMATION_MESSAGE);
+					} else if (p2.dabutDziviba() <= 0) {
+						JOptionPane.showMessageDialog(null, "Uzvarētājs: " + p1.dabutNosaukums() + "!",
+								"Cīņa beigusies", JOptionPane.INFORMATION_MESSAGE);
+					}
+				}
+				break;
+				
+			case 4:
 				if (pokIndekss == 0) {
 					JOptionPane.showMessageDialog(null, "Vispirms izveido Pokemonu!",
 							"Brīdinājums", JOptionPane.WARNING_MESSAGE);
@@ -161,6 +231,6 @@ public class Pokedatnis {
 
 			}
 
-		} while (izvelesIndekss != 4);
+		} while (izvelesIndekss != 5);
 	}
 }
