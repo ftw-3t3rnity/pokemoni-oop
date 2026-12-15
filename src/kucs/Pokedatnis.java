@@ -1,6 +1,7 @@
 package kucs;
 
 import java.util.Arrays;
+
 import javax.swing.JOptionPane;
 
 public class Pokedatnis {
@@ -9,10 +10,12 @@ public class Pokedatnis {
 		String izvelne;
 		int izvelesIndekss;
 		String[] darbibas = {"Izveidot Pokemonu","Pokemonu saraksts","Darbības ar Pokemonu",
-				"Cīņa","Iziet"
-				};
-		String[] veidi = {"Elektriskais","Ūdens","Uguns","Zāles"
-		};
+				"Cīņa","Iziet"};
+		
+		String[] veidi = {"Elektriskais","Ūdens","Uguns","Zāles"};
+
+		Pokemons[] pokemoni = new Pokemons[100];
+		int pokIndekss = 0;
 
 		do {
 			izvelne = (String) JOptionPane.showInputDialog(null,
@@ -24,7 +27,77 @@ public class Pokedatnis {
 
 			switch (izvelesIndekss) {
 			case 0:
-				
+				izvelne = (String) JOptionPane.showInputDialog(null,
+						"Izvēlies Pokemona tipu", "Izvēle", JOptionPane.QUESTION_MESSAGE,
+						null, veidi, veidi[0]);
+				if (izvelne == null) break;
+
+				int veidaIndekss = Arrays.asList(veidi).indexOf(izvelne);
+
+				String nosaukums = JOptionPane.showInputDialog("Norādi Pokemona nosaukumu:");
+				if (nosaukums == null) break;
+
+				String treneris = JOptionPane.showInputDialog("Norādi trenera vārdu:");
+				if (treneris == null) break;
+
+				String limenis;
+				do {
+					limenis = JOptionPane.showInputDialog("Norādi līmeni (1-10):");
+					if (limenis == null) break;
+				} while (!limenis.matches("\\d+") || Integer.parseInt(limenis) < 1 || Integer.parseInt(limenis) > 10);
+				if (limenis == null) break;
+
+				String maxDziviba;
+				do {
+					maxDziviba = JOptionPane.showInputDialog("Norādi maksimālo dzīvību HP (1-20):");
+					if (maxDziviba == null) break;
+				} while (!maxDziviba.matches("\\d+") || Integer.parseInt(maxDziviba) < 1 || Integer.parseInt(maxDziviba) > 20);
+				if (maxDziviba == null) break;
+
+				if (veidaIndekss == 0) {
+					String spriegums;
+					do {
+						spriegums = JOptionPane.showInputDialog("Norādi spriegumu (1-50):");
+						if (spriegums == null) break;
+					} while (!spriegums.matches("\\d+") || Integer.parseInt(spriegums) < 1 || Integer.parseInt(spriegums) > 50);
+					if (spriegums == null) break;
+
+					pokemoni[pokIndekss] = new ElektriskaisP(nosaukums, treneris,
+							Integer.parseInt(limenis), Integer.parseInt(maxDziviba), Integer.parseInt(spriegums));
+				} else if (veidaIndekss == 1) {
+					String spiediens;
+					do {
+						spiediens = JOptionPane.showInputDialog("Norādi ūdens spiedienu (1-50):");
+						if (spiediens == null) break;
+					} while (!spiediens.matches("\\d+") || Integer.parseInt(spiediens) < 1 || Integer.parseInt(spiediens) > 50);
+					if (spiediens == null) break;
+
+					pokemoni[pokIndekss] = new UdensP(nosaukums, treneris,
+							Integer.parseInt(limenis), Integer.parseInt(maxDziviba), Integer.parseInt(spiediens));
+				} else if (veidaIndekss == 2) {
+					String temperatura;
+					do {
+						temperatura = JOptionPane.showInputDialog("Norādi temperatūru (1-100):");
+						if (temperatura == null) break;
+					} while (!temperatura.matches("\\d+") || Integer.parseInt(temperatura) < 1 || Integer.parseInt(temperatura) > 100);
+					if (temperatura == null) break;
+
+					pokemoni[pokIndekss] = new UgunsP(nosaukums, treneris,
+							Integer.parseInt(limenis), Integer.parseInt(maxDziviba), Integer.parseInt(temperatura));
+				} else if (veidaIndekss == 3) {
+					String saknuSpeks;
+					do {
+						saknuSpeks = JOptionPane.showInputDialog("Norādi sakņu spēku (1-50):");
+						if (saknuSpeks == null) break;
+					} while (!saknuSpeks.matches("\\d+") || Integer.parseInt(saknuSpeks) < 1 || Integer.parseInt(saknuSpeks) > 50);
+					if (saknuSpeks == null) break;
+
+					pokemoni[pokIndekss] = new ZalesP(nosaukums, treneris,
+							Integer.parseInt(limenis), Integer.parseInt(maxDziviba), Integer.parseInt(saknuSpeks));
+				}
+				pokIndekss++;
+
+				JOptionPane.showMessageDialog(null, "Pokemons veiksmīgi izveidots!");
 				break;
 
 			case 1:
@@ -38,6 +111,7 @@ public class Pokedatnis {
 			case 3:
 				
 				break;
+
 			}
 
 		} while (izvelesIndekss != 4);
