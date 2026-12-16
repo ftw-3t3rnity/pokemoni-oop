@@ -30,8 +30,10 @@ public class ElektriskaisP extends Pokemons {
     // Realizē abstrakto uzbrukuma metodi no Pokemons
     @Override
     public String uzbrukt(Pokemons pretinieks) {
-        // Es vēl neko neesmu izdomājis
-        return "";
+        int bojajumi = dabutLimenis() * 2 + spriegums / 5;
+        String rez = dabutNosaukums() + " uzbrūk ar Zibens triecienu (spriegums: " + spriegums + ")!\n";
+        rez += pretinieks.sanemtBojajumus(bojajumi);
+        return rez;
     }
     
     @Override

@@ -49,11 +49,11 @@ public class Pokedatnis {
 
 				String maxDziviba;
 				do {
-					maxDziviba = JOptionPane.showInputDialog("Norādi maksimālo dzīvību HP (1-20):");
+					maxDziviba = JOptionPane.showInputDialog("Norādi maksimālo dzīvību HP (10-20):");
 					if (maxDziviba == null) break;
-				} while (!maxDziviba.matches("\\d+") || Integer.parseInt(maxDziviba) < 1 || Integer.parseInt(maxDziviba) > 20);
+				} while (!maxDziviba.matches("\\d+") || Integer.parseInt(maxDziviba) < 10 || Integer.parseInt(maxDziviba) > 20);
 				if (maxDziviba == null) break;
-
+				
 				if (veidaIndekss == 0) {
 					String spriegums;
 					do {

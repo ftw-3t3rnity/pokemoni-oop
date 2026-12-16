@@ -30,8 +30,10 @@ public class ZalesP extends Pokemons {
     // Realizē abstrakto uzbrukuma metodi no Pokemons
     @Override
     public String uzbrukt(Pokemons pretinieks) {
-        // Es vēl neko neesmu izdomājis
-        return "";
+        int bojajumi = dabutLimenis() * 2 + saknuSpeks / 5;
+        String rez = dabutNosaukums() + " uzbrūk ar Sakņu triecienu (sakņu spēks: " + saknuSpeks + ")!\n";
+        rez += pretinieks.sanemtBojajumus(bojajumi);
+        return rez;
     }
 
     @Override
