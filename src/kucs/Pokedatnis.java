@@ -223,9 +223,59 @@ public class Pokedatnis {
 				break;
 				
 			case 4:
-				if (pokIndekss == 0) {
-					JOptionPane.showMessageDialog(null, "Vispirms izveido Pokemonu!",
+				if (pokIndekss < 2) {
+					JOptionPane.showMessageDialog(null, "Turnīram ir nepieciešami vismaz 2 Pokemoni!",
 							"Brīdinājums", JOptionPane.WARNING_MESSAGE);
+				} else {
+					for (int i = 0; i < pokIndekss; i++) {
+						if (pokemoni[i].dabutDziviba() <= 0) {
+							JOptionPane.showMessageDialog(null,
+									"Kāds no Pokemoniem ir bezsamaņā! Vispirms izārstē visus Pokemonus.",
+									"Brīdinājums", JOptionPane.WARNING_MESSAGE);
+							break;
+						}
+					}
+
+					boolean visiDzivi = true;
+					for (int i = 0; i < pokIndekss; i++) {
+						if (pokemoni[i].dabutDziviba() <= 0) {
+							visiDzivi = false;
+							break;
+						}
+					}
+					if (!visiDzivi) break;
+
+					Pokemons cempions = pokemoni[0];
+					String turniraLogs = "TURNĪRA GAITA:\n\n";
+
+					for (int i = 1; i < pokIndekss; i++) {
+						Pokemons pretinieks = pokemoni[i];
+						turniraLogs += i + ". cīņa: " + cempions.dabutNosaukums()
+								+ " pret " + pretinieks.dabutNosaukums() + "\n";
+
+						while (cempions.dabutDziviba() > 0 && pretinieks.dabutDziviba() > 0) {
+							cempions.uzbrukt(pretinieks);
+							if (pretinieks.dabutDziviba() > 0) {
+								pretinieks.uzbrukt(cempions);
+							}
+						}
+
+						if (cempions.dabutDziviba() > 0) {
+							turniraLogs += "Uzvarēja: " + cempions.dabutNosaukums()
+									+ " (atlikušie HP: " + cempions.dabutDziviba() + "/" + cempions.dabutMaxDziviba() + ")\n\n";
+						} else {
+							cempions = pretinieks;
+							turniraLogs += "Uzvarēja: " + cempions.dabutNosaukums()
+									+ " (atlikušie HP: " + cempions.dabutDziviba() + "/" + cempions.dabutMaxDziviba() + ")\n\n";
+						}
+					}
+
+					turniraLogs += "TURNĪRA ČEMPIONS: " + cempions.dabutNosaukums()
+							+ " (Treneris: " + cempions.dabutTreneris() + ")!\n"
+							+ cempions.attistit();
+
+					JOptionPane.showMessageDialog(null, turniraLogs,
+							"Turnīra rezultāti", JOptionPane.INFORMATION_MESSAGE);
 				}
 				break;
 
